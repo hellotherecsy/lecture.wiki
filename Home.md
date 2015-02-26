@@ -30,28 +30,33 @@ bigdatabasic (Ambari)
     setenforce 0
     vim /etc/yum/pluginconf.d/refresh-packagekit.conf 후 enabled=0 으로 수정
 
->##### iptables off
+>##### iptables off ( 01 ~ 03 모두 실행  )
 
     chkconfig iptables off
     /etc/init.d/iptables stop
   
->##### openssl upgrade (1.0.1e-15 에서 1.0.1e-e16 으로)
-
+>##### openssl upgrade (1.0.1e-15 에서 1.0.1e-e16 으로) --> e30 )
+    
     yum upgrade openssl
 
 
 #### Ambari 서버 설치 - 1번 서버에서 수행
 >##### Repos 설정
 
-    wget http://public-repo-1.hortonworks.com/ambari/centos6/1.x/updates/1.6.0/ambari.repo
-    cp ambari.repo /etc/yum.repos.d
-    yum repolist 해서 Ambari 1.x, HDP-UTILS 가 나오는지 확인
+    $>wget http://public-repo-1.hortonworks.com/ambari/centos6/1.x/updates/1.7.0/ambari.repo
+    $>cp ambari.repo /etc/yum.repos.d
+    $>yum repolist  
+    --> 이후  Ambari 1.7이 나오는지 확인
 
 >##### Ambari Install
 
     yum install ambari-server
     -- y 선택
     ambari-server setup
+    -- 1) Ambari 계정 ( default : N ) 
+    -- 2) JDK ( default : 1 ) 
+    -- 2-1 ) download : (default : y ) 
+    -- 3) database configuration ( default : n ) 
     -- 엔터, 엔터, 엔터, 엔터
 
 >##### Ambari Start
