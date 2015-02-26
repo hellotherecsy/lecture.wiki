@@ -71,7 +71,7 @@ bigdatabasic (Ambari)
   - admin/admin 으로 접속
 
   - cluster이름을 넣어준다. (예: bigdata10)
-  - HDP 2.1 선택
+  - HDP 2.2 선택
 
   - Target Host에는 3개 hostname으로 다 넣어준다. 
     (예: bigdata10-01 
@@ -79,16 +79,18 @@ bigdatabasic (Ambari)
          bigdata10-03)
 
   -  SSH Private Key에는 ambari-server가 설치된 서버(1번 서버)의 ~/.ssh/id_rsa 파일 내용을 copy and paste 로 넣어준다.
-
-  - 필요한 서비스 선택: HDFS, YARN, Hive, Tez, Nagios, Zookeeper 등 선택
+   ex) $> cat ~/.ssh/id_rsa 
+      ( 위의 내용을 복사 붙여넣기한다 ) 
+  - 필요한 서비스 선택: 전부선택
   
   - Assign Masters
-    - 1번 서버: NameNode, History Server, Resource Manager, Ganglia Server, Zookeeper Server, 
-    - 2번 서버: SNameNode, App Timeline Server, Nagios Server, Zookeeper Server
-    - 3번 서버: Hive Server, Zookeeper Server
+    - 1번 서버: Nagios Server, Ganglia Server, WebHCat Server, Hive Metastore, HiveServer2,Oozie Server,ZooKeeper Server, Knox Gateway
+    - 2번 서버: NameNode, History Server, ResourceManager, App Timeline Server, HBase Master, ZooKeeper Server, Falcon Server, Storm UI Server, Nimbus
+    - 3번 서버: SNameNode, ZooKeeper Server, DRPC Server, Kafka Broker
 
   - Assign Slaves and Clients
-    - 2번, 3번 서버에 DataNode, NodeManager, Client 설치 한다.
+    - 1번 :Client    
+    - 2번/3번 : DataNode,NodeManager,RegionServer,Supervisor,Flume,Client
 
   - Customize Services 
     - Hive 탭에서 Database password 설정
