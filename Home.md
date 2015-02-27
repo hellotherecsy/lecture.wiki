@@ -1,18 +1,21 @@
-bigdatabasic (Ambari)
+Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
 ============
 
 #### Ambari 설치 사전 설정
 
 >##### password-less 설정 
-
-    ssh-keygen 후 엔터키, 엔터키, 엔터키
-    ssh-copy-id -i .ssh/id_rsa.pub <각 3개 host> 후 연결 확인
-    
+   
+    $>cd ~
+    $>ssh-keygen 후 엔터키, 엔터키, 엔터키
+    $>ssh-copy-id -i .ssh/id_rsa.pub <각 3개 host> 후 연결 확인
+      ex) ssh-copy-id -i .ssh/id_rsa.pub bigdata04-01
+          ssh-copy-id -i .ssh/id_rsa.pub bigdata04-02
+          ssh-copy-id -i .ssh/id_rsa.pub bigdata04-03  
+                
 >##### ntp 설정(minimal 버전에는 추가 설치가 필요함)
-
+    : 서버 3대 모두 실행 
     service ntpd restart
     chkconfig ntpd on
-
 
 >##### ntp 설정 (설정 오류시)
 
@@ -26,18 +29,18 @@ bigdatabasic (Ambari)
       server bigdata10-01 (1번 서버 hostname)
 
 >##### selinux disable 
-
+   : 3대 모두 실행
     setenforce 0
     vim /etc/yum/pluginconf.d/refresh-packagekit.conf 후 enabled=0 으로 수정
 
 >##### iptables off ( 01 ~ 03 모두 실행  )
-
+     : 3대 모두 실행
     chkconfig iptables off
     /etc/init.d/iptables stop
   
 >##### openssl upgrade (1.0.1e-15 에서 1.0.1e-e16 으로) --> e30 )
-    
-    yum upgrade openssl
+    : 1번 서버 
+    $>yum upgrade openssl
 
 
 #### Ambari 서버 설치 - 1번 서버에서 수행
@@ -49,10 +52,11 @@ bigdatabasic (Ambari)
     --> 이후  Ambari 1.7이 나오는지 확인
 
 >##### Ambari Install
-
-    yum install ambari-server
+  : 01서버
+    $>yum install ambari-server
     -- y 선택
-    ambari-server setup
+    $>ambari-server setup
+    -- 0) 
     -- 1) Ambari 계정 ( default : N ) 
     -- 2) JDK ( default : 1 ) 
     -- 2-1 ) download : (default : y ) 
@@ -64,10 +68,9 @@ bigdatabasic (Ambari)
     ambari-server start
     ps -ef | grep Ambari 로 프로세스 확인    
 
-
 #### Ambari 서버 설치 - 1번 서버에서 수행
->##### Log into Amabari
-  - 브라우저에서 http://{ambari-server}:8080 혹은 ssh tunneling 이 되어 있다면 http://localhost:8080 으로 접속 한다.
+>##### Login into Amabari
+  - http://localhost:8080 으로 접속 한다. ( ssh tunneling 필수 ) 
   - admin/admin 으로 접속
 
   - cluster이름을 넣어준다. (예: bigdata10)
