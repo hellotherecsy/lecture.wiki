@@ -39,7 +39,7 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
     /etc/init.d/iptables stop
   
 >##### openssl upgrade (1.0.1e-15 에서 1.0.1e-e16 으로) --> e30 )
-    : 1번 서버 
+    : 01 ~ 03 
     $>yum upgrade openssl
 
 
@@ -52,16 +52,15 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
     --> 이후  Ambari 1.7이 나오는지 확인
 
 >##### Ambari Install
-  : 01서버
     $>yum install ambari-server
-    -- y 선택
+     y 선택
     $>ambari-server setup
-    -- 0) 
-    -- 1) Ambari 계정 ( default : N ) 
-    -- 2) JDK ( default : 1 ) 
-    -- 2-1 ) download : (default : y ) 
-    -- 3) database configuration ( default : n ) 
-    -- 엔터, 엔터, 엔터, 엔터
+     0) 
+     1) Ambari 계정 ( default : N ) 
+     2) JDK ( default : 1 ) 
+     2-1 ) download : (default : y ) 
+     3) database configuration ( default : n ) 
+     엔터, 엔터, 엔터, 엔터
 
 >##### Ambari Start
 
@@ -69,20 +68,21 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
     ps -ef | grep Ambari 로 프로세스 확인    
 
 #### Ambari 서버 설치 - 1번 서버에서 수행
->##### Login into Amabari
-  - http://localhost:8080 으로 접속 한다. ( ssh tunneling 필수 ) 
-  - admin/admin 으로 접속
+>#####  Login into Amabari
+   http://localhost:8080 으로 접속 한다. ( ssh tunneling 필수 ) 
+   admin/admin 으로 접속
 
-  - cluster이름을 넣어준다. (예: bigdata10)
-  - HDP 2.2 선택
+>##### Choose Cluster 
+   cluster이름을 넣어준다. (예: bigdata10)
+   HDP 2.2 선택
 
-  - Target Host에는 3개 hostname으로 다 넣어준다. 
+   Target Host에는 3개 hostname으로 다 넣어준다. 
     (예: bigdata10-01 
          bigdata10-02 
          bigdata10-03)
 
-  -  SSH Private Key에는 ambari-server가 설치된 서버(1번 서버)의 ~/.ssh/id_rsa 파일 내용을 copy and paste 로 넣어준다.
-   ex) $> cat ~/.ssh/id_rsa 
+    SSH Private Key에는 ambari-server가 설치된 서버(1번 서버)의 ~/.ssh/id_rsa 파일 내용을 copy and paste 로 넣어준다.
+    $> cat ~/.ssh/id_rsa 
       ( 위의 내용을 복사 붙여넣기한다 ) 
   - 필요한 서비스 선택: 전부선택
   
@@ -96,8 +96,8 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
     - 2번/3번 : DataNode,NodeManager,RegionServer,Supervisor,Flume,Client
 
   - Customize Services 
-    - Hive 탭에서 Database password 설정
-    - Nagios 탭에서 Nagios Admin Passwrd와 Hadoop Admin email 설정
+    - Hive 탭에서 Database password 설정 : bigdata
+    - Nagios 탭에서 Nagios Admin Passwrd와 Hadoop Admin email 설정 bigdata/test@sk.com
     - Yarn 탭에서 yarn.timeline-service.store-class=org.apache.hadoop.yarn.server.timeline.LeveldbTimelineStore
 
 
