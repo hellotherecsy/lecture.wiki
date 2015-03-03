@@ -87,13 +87,12 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
   - 필요한 서비스 선택: 전부선택
   
   - Assign Masters
-    - 1번 서버: Nagios Server, Ganglia Server, WebHCat Server, Hive Metastore, HiveServer2,Oozie Server,ZooKeeper Server, Knox Gateway
-    - 2번 서버: NameNode, History Server, ResourceManager, App Timeline Server, HBase Master, ZooKeeper Server, Falcon Server, Storm UI Server, Nimbus
-    - 3번 서버: SNameNode, ZooKeeper Server, DRPC Server, Kafka Broker
+    - 1번 서버: Nagios Server, Ganglia Server, WebHCat Server, Hive Metastore, HiveServer2,Oozie Server,ZooKeeper Server
+    - 2번 서버: NameNode, History Server, ResourceManager, App Timeline Server, ZooKeeper Server
+    - 3번 서버: SNameNode, ZooKeeper Server, 
 
   - Assign Slaves and Clients
-    - 1번 :Client    
-    - 2번/3번 : DataNode,NodeManager,RegionServer,Supervisor,Flume,Client
+    - 1번/2번/3번 :DataNode,NodeManager,Client    
 
   - Customize Services 
     - Hive 탭에서 Database password 설정 : bigdata
