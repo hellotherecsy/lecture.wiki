@@ -113,22 +113,28 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
 >##### Log into hdfs
 
     su - hdfs
+    mkdir example
     
 >##### 실습 파일 다운로드
 
+    cd example/data
     wget http://data.dft.gov.uk.s3.amazonaws.com/road-accidents-safety-data/Stats19-Data2005-2013.zip
-    unzip Stats19-Data2005-2013.zip
-    
+    unzip Stats19-Data2005-2013.zip    
+
 >##### HDFS 폴더 생성
 
-    hadoop fs -mkdir /upload
-    hadoop fs -mkdir /upload/acc
-    hadoop fs -mkdir /upload/cas
-    hadoop fs -mkdir /upload/veh
-    
+    hadoop fs -mkdir -p /example/veh
+
 >##### HDFS로 파일 복사
 
-    hadoop fs -copyFromLocal  Accidents0513.csv  /upload/acc/
-    hadoop fs -copyFromLocal  Casualties0513.csv  /upload/cas/
-    hadoop fs -copyFromLocal  Vehicles0513.csv  /upload/veh/
+    hadoop fs -put  Vehicles0513.csv  /example/veh
+
+>##### hive tables 생성
+
+$>hive
+$hive>
+
+
+
     
+
