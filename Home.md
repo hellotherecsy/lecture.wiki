@@ -132,8 +132,41 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
 >##### hive tables 생성
 
 $>hive
+
 $hive>
 
+CREATE EXTERNAL TABLE Vehicles  (
+cc_Index                              String,
+Vehicle_Reference                     String,
+Vehicle_Type                      String,
+Towing_and_Articulation           String,
+Vehicle_Manoeuvre                     String,
+Vehicle_Location_Restricted_Lane  String,
+Junction_Location                     String,
+Skidding_and_Overturning              String,
+Hit_Object_in_Carriageway             String,
+Vehicle_Leaving_Carriageway           String,
+Hit_Object_off_Carriageway            String,
+1st_Point_of_Impact                   String,
+Was_Vehicle_Left_Hand_Drive       String,
+Journey_Purpose_of_Driver             String,
+Sex_of_Driver                     String,
+Age_Band_of_Driver                    String,
+Engine_Capacity              String,
+Propulsion_Code                   String,
+Age_of_Vehicle                    String,
+Driver_IMD_Decile                     String,
+Driver_Home_Area_Type             String
+)
+ROW FORMAT DELIMITED FIELDS TERMINATED BY ','
+LINES TERMINATED BY '\n'
+LOCATION '/example/veh/'
+;
+
+>##### hive select 
+
+$hive> select        * from Vehicles limit 5; 
+$hive> select count(*) from Vehicles limit 5; 
 
 
     
