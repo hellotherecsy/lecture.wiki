@@ -1,6 +1,12 @@
 Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
 ============
 
+#### 사전 Software 설치 
+>##### 1. Chrome 
+    : http://www.google.co.kr/chrome/browser/desktop/
+>##### 2. Putty
+    :  http://gentooboy.tistory.com/149 
+
 #### Ambari 설치 사전 설정
 
 >##### password-less 설정 
@@ -29,7 +35,7 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
       server bigdata10-01 (1번 서버 hostname)
 
 >##### selinux disable 
-   : 3대 모두 실행
+    3대 모두 실행
     setenforce 0
     vim /etc/yum/pluginconf.d/refresh-packagekit.conf 후 enabled=0 으로 수정
 
@@ -84,7 +90,7 @@ Ambari를 이용한 HDP 2.2 설치 ( Ambari-1.7.0 )
     SSH Private Key에는 ambari-server가 설치된 서버(1번 서버)의 ~/.ssh/id_rsa 파일 내용을 copy and paste 로 넣어준다.
     $> cat ~/.ssh/id_rsa 
       ( 위의 내용을 복사 붙여넣기한다 ) 
-  - 필요한 서비스 선택: 전부선택
+  - 필요한 서비스 선택: HDFS/Yarn/Tez/Nagios/Ganglia/hive/Pig/sqoop/Zookeeper
   
   - Assign Masters
     - 1번 서버: Nagios Server, Ganglia Server, WebHCat Server, Hive Metastore, HiveServer2,Oozie Server,ZooKeeper Server
